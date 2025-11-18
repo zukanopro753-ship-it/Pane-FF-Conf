@@ -1,0 +1,70 @@
+M
+    <div class="button-group">
+      <button class="btn" id="Aimbot" onclick="toggle('Aimbot')">Aimbot</button>
+      <button class="btn" id="Aimlock" onclick="toggle('Aimlock')">Aimlock</button>
+      <button class="btn" id="NheTam" onclick="toggle('NheTam')">Nhẹ Tâm</button>
+      <button class="btn" id="Sensitivity" onclick="toggle('Sensitivity')">Sensitivity</button>
+    </div>
+
+    <div class="status" id="tweak-status">
+      Tweak: Đang chờ...
+    </div>
+
+    <hr style="border-color:#222; width:100%; margin-bottom: 20px;">
+
+    <button class="open-app-btn" onclick="openGame()">
+      🚀 Mở Game Free Fire
+    </button>
+
+  </div>
+
+<script>
+  const states = {
+    Aimbot: false,
+    Aimlock: false,
+    NheTam: false,
+    Sensitivity: false
+  };
+
+  const statusDisplay = document.getElementById('tweak-status');
+
+  function toggle(feature) {
+    states[feature] = !states[feature];
+    const btn = document.getElementById(feature);
+    btn.classList.toggle('active', states[feature]);
+    showNotify(`${feature} đã ${states[feature] ? 'bật' : 'tắt'}`);
+    updateTweakStatus();
+  }
+
+  function updateTweakStatus() {
+    const activeFeatures = Object.keys(states).filter(f => states[f]);
+    if (activeFeatures.length > 0) {
+      statusDisplay.innerHTML = `Tweak: ${activeFeatures.join(', ')} đang <b>ON</b>`;
+      statusDisplay.style.color = '#00ffff';
+      statusDisplay.style.textShadow = '0 0 10px #00ffff, 0 0 20px #00ffff';
+    } else {
+      statusDisplay.innerHTML = 'Tweak: Tất cả đang <b>OFF</b>';
+      statusDisplay.style.color = '#666';
+      statusDisplay.style.textShadow = 'none';
+    }
+  }
+
+  function openGame() {
+    window.location.href = "freefire://";
+    showNotify("Đang mở Free Fire...");
+  }
+
+  // Toast hiển thị thông báo nhỏ dưới màn hình
+  function showNotify(text) {
+    const toast = document.createElement('div');
+    toast.classList.add('toast');
+    toast.textContent = text;
+    document.body.appendChild(toast);
+    setTimeout(() => {
+      toast.remove();
+    }, 1600);
+  }
+</script>
+
+</body>
+</html>
